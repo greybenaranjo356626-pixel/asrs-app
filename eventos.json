@@ -1,0 +1,35 @@
+[
+  {
+    "id": "1786164158051",
+    "titulo": "GP DE FRANCIA",
+    "ligaId": "1785903271337",
+    "ligaNombre": "BEGA",
+    "ligaColor": "#830094",
+    "simulador": "Assetto Corsa",
+    "fecha": "2026-08-08",
+    "hora": "00:48",
+    "pista": "MAGNY COURSE"
+  },
+  {
+    "id": "1786193105855",
+    "titulo": "Prueba",
+    "ligaId": "1785903271337",
+    "ligaNombre": "BEGA",
+    "ligaColor": "#830094",
+    "simulador": "iRacing",
+    "fecha": "2026-08-08",
+    "hora": "08:50",
+    "pista": "Lakala"
+  },
+  {
+    "id": "1786193156429",
+    "titulo": "GP DE FRANCIA",
+    "ligaId": "1785903271337",
+    "ligaNombre": "BEGA",
+    "ligaColor": "#830094",
+    "simulador": "Automobilista 2",
+    "fecha": "2026-08-08",
+    "hora": "08:51",
+    "pista": "MAGNY COURSE"
+  }
+]

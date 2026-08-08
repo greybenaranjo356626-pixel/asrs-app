@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASRS - Asociación de Simracing Sudamericano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { dark: '#080d19', card: '#0e1626', border: '#1b2a47', accent: '#00a3ff' } }, fontFamily: { orbitron: ['Orbitron', 'sans-serif'], rajdhani: ['Rajdhani', 'sans-serif'] } } } }
+    </script>
+    <style>
+        body { background-color: #050811; color: #e2e8f0; font-family: 'Rajdhani', sans-serif; }
+        .font-racing { font-family: 'Orbitron', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #080d19; }
+        ::-webkit-scrollbar-thumb { background: #1b2a47; border-radius: 4px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative">
+
+    <!-- NAVBAR -->
+    <header class="border-b border-brand-border bg-brand-dark/90 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-flag-checkered text-brand-accent text-2xl"></i>
+                <span class="font-racing font-extrabold text-2xl tracking-wider text-white">ASRS</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider text-gray-300">
+                <a href="#" class="text-brand-accent flex items-center gap-2"><i class="fa-solid fa-house text-xs"></i> Inicio</a>
+                <button id="btn-toggle-admin" class="hidden hover:text-brand-accent transition flex items-center gap-2"><i class="fa-solid fa-gear text-xs"></i> Panel Admin</button>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button id="btn-notif-permiso" class="bg-brand-border/50 hover:bg-brand-border text-gray-300 hover:text-white px-3 py-1.5 rounded text-sm font-bold transition flex items-center gap-2" title="Activar notificaciones">
+                    <i class="fa-solid fa-bell"></i>
+                </button>
+                <span id="user-greeting" class="hidden text-sm font-bold text-gray-300">Hola, <span id="user-name" class="text-brand-accent"></span></span>
+                <button id="btn-login-trigger" class="bg-brand-accent/10 border border-brand-accent text-brand-accent hover:bg-brand-accent hover:text-white transition-all px-4 py-1.5 rounded text-sm font-bold uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i> <span id="login-btn-text">Ingresar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full space-y-8">
+        
+        <!-- PANEL DE ADMINISTRACIÓN -->
+        <div id="admin-panel" class="hidden bg-brand-card border border-brand-accent rounded-xl p-6 shadow-[0_0_15px_rgba(0,163,255,0.2)]">
+            <h2 class="font-racing text-xl font-bold text-white uppercase mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-screwdriver-wrench text-brand-accent"></i> Gestión de Plataforma
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold uppercase text-brand-accent border-b border-brand-border pb-2">1. Registrar Nueva Liga</h3>
+                    <form id="form-liga" class="space-y-3">
+                        <input type="text" id="liga_nombre" required placeholder="Nombre / Siglas" class="w-full bg-brand-dark border border-brand-border rounded p-2 text-sm text-white">
+                        <input type="color" id="liga_color" value="#00a3ff" class="w-full h-10 bg-brand-dark border border-brand-border rounded cursor-pointer">
+                        <button type="submit" class="w-full bg-brand-accent hover:bg-blue-500 text-white font-bold py-2 rounded text-sm uppercase">Crear Liga</button>
+                    </form>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold uppercase text-brand-accent border-b border-brand-border pb-2">2. Registrar Evento</h3>
+                    <form id="form-evento" class="space-y-3">
+                        <input type="text" id="ev_titulo" required placeholder="Título" class="w-full bg-brand-dark border border-brand-border rounded p-2 text-sm text-white">
+                        <div class="grid grid-cols-2 gap-3">
+                            <select id="ev_liga" required class="w-full bg-brand-dark border border-brand-border rounded p-2 text-sm text-white"></select>
+                            <select id="ev_sim" required class="w-full bg-brand-dark border border-brand-border rounded p-2 text-sm text-white">
+                                <option value="Assetto Corsa">Assetto Corsa</option>
+                                <option value="rFactor 2">rFactor 2</option>
+                                <option value="Automobilista 2">Automobilista 2</option>
+                                <option value="iRacing">iRacing</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <input type="date" id="ev_fecha" required class="w-full bg-brand-dark border border-brand-border rounded p-2 text-sm text-white">
+                            <input type="time" id="ev_hora" required class="w-full bg-brand-dark border border-brand-border rounded p-2 text-sm text-white">
+                            <input type="text" id="ev_pista" required placeholder="Pista" class="w-full bg-brand-dark border border-brand-border rounded p-2 text-sm text-white">
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-2 rounded text-sm uppercase mt-2">Añadir Evento</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- LISTADOS -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-6">
+                <h2 class="font-racing text-2xl font-bold text-white uppercase tracking-wide border-b border-brand-border pb-4">Próximos <span class="text-brand-accent">Eventos</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="events-grid"></div>
+            </div>
+            <div class="space-y-6">
+                <div class="bg-brand-card border border-brand-border rounded-xl p-5 shadow-lg">
+                    <h3 class="font-racing text-lg font-bold text-white uppercase tracking-wider border-b border-brand-border pb-3 mb-4">Ligas <span class="text-brand-accent">Asociadas</span></h3>
+                    <div class="space-y-3" id="leagues-list"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL DE LOGIN -->
+    <div id="modal-login" class="hidden fixed inset-0 z-[110] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-brand-card border border-brand-border rounded-xl w-full max-w-sm shadow-2xl relative p-6">
+            <button id="btn-close-login" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <div class="text-center mb-6">
+                <i class="fa-solid fa-user-astronaut text-4xl text-brand-accent mb-2"></i>
+                <h2 class="font-racing text-2xl font-black text-white uppercase">Acceso Pilotos</h2>
+            </div>
+            <form id="form-login" class="space-y-4">
+                <div>
+                    <label class="block text-xs uppercase text-gray-400 mb-1">Usuario</label>
+                    <input type="text" id="login_username" required class="w-full bg-brand-dark border border-brand-border rounded p-2 text-sm text-white outline-none focus:border-brand-accent">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase text-gray-400 mb-1">Contraseña</label>
+                    <input type="password" id="login_password" required class="w-full bg-brand-dark border border-brand-border rounded p-2 text-sm text-white outline-none focus:border-brand-accent">
+                </div>
+                <p id="login-error" class="text-red-500 text-xs hidden font-bold text-center">Credenciales incorrectas</p>
+                <button type="submit" class="w-full bg-brand-accent hover:bg-blue-500 text-white font-racing py-2 rounded text-lg uppercase font-bold transition">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DETALLES DEL EVENTO -->
+    <div id="modal-evento" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-brand-card border border-brand-border rounded-xl w-full max-w-lg shadow-2xl overflow-hidden relative">
+            <button id="btn-close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <div class="p-6 border-b border-brand-border bg-brand-dark/50">
+                <div class="flex items-center gap-2 mb-2">
+                    <span id="modal-liga-badge" class="text-[10px] uppercase font-bold px-2 py-0.5 border rounded-full text-white">LIGA</span>
+                    <span id="modal-sim-badge" class="text-[10px] uppercase font-bold text-brand-accent">SIM</span>
+                </div>
+                <h2 id="modal-titulo" class="font-racing text-2xl font-black text-white uppercase">TITULO</h2>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-gray-300">
+                <p id="modal-fecha"></p><p id="modal-hora"></p><p id="modal-pista"></p>
+                <div class="pt-4 flex justify-between items-center">
+                    <button id="modal-btn-delete" class="hidden text-red-500 hover:text-red-400 text-xs font-bold uppercase flex items-center gap-1"><i class="fa-solid fa-trash"></i> Eliminar Evento</button>
+                    <button class="bg-brand-accent hover:bg-blue-500 text-white font-racing px-6 py-2 rounded uppercase font-bold">Inscribirse</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
