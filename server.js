@@ -146,7 +146,8 @@ app.listen(PORT, () => {
     console.log(`🚀 Servidor ASRS Push corriendo en http://localhost:${PORT}`);
 
     const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => {
-    console.log(`🚀 Servidor ASRS corriendo en el puerto ${PORT}`);
+    console.log(`🚀 Servidor ASRS Push corriendo en puerto ${PORT}`);
 });
 });
